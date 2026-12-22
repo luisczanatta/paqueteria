@@ -1,0 +1,46 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Escanear · Mi paquetería</title>
+<style>
+*{box-sizing:border-box}body{background:#fcf6fa;color:#342330;font:16px Arial,sans-serif;text-align:center;border-top:5px solid #dc007b;margin:0}main{max-width:440px;padding:22px;margin:auto}b{font-size:12px;color:#bb006b;letter-spacing:2px}h1{letter-spacing:-1px;font-size:29px}section{position:relative;background:#331c2c;border-radius:26px;overflow:hidden;aspect-ratio:1}video{width:100%;height:100%;object-fit:cover}section:after{content:"";position:absolute;inset:14%;border:3px solid white;border-radius:20px;box-shadow:0 0 0 120px #28031755}section:before{content:"";position:absolute;top:50%;left:18%;right:18%;height:2px;background:#ff5bb1;box-shadow:0 0 12px #ff5bb1}p{line-height:1.5}button,a{background:#dc007b;border:none;color:white;border-radius:14px;font:bold 16px Arial;padding:16px;width:100%;display:block;text-decoration:none}a{background:white;color:#bd006a;margin-top:12px}[hidden]{display:none}
+</style>
+<main><b>MI PAQUETERÍA</b><h1>Escanea el QR del cubo</h1><section><video muted autoplay playsinline></video></section><p role="status">Coloca el código dentro del recuadro.</p><button>Activar cámara</button><a hidden>Consultar mapa</a></main>
+<script>
+// Único ajuste: sustituye el texto entre comillas por la URL de tu implementación.
+const APP='https://script.google.com/macros/s/AKfycbyy16oJOz5wRu6n8li8F3PDKiztjxTTdfZcq6LbnyP68vLeWd4KMQ3heUr2sqG1mq24/exec';
+const video=document.querySelector('video'),msg=document.querySelector('p'),button=document.querySelector('button'),link=document.querySelector('a');
+let stream,detector,run=0;
+function stop(){run++;if(stream)stream.getTracks().forEach(t=>t.stop());video.srcObject=null;button.hidden=false}
+function fallback(){stop();msg.textContent='Abre la cámara normal del celular y apunta al QR del cubo. También puedes revisar el permiso de cámara y volver a intentar.'}
+function parseQR(raw){
+ try{
+ const u=new URL(raw),n=u.searchParams.get('p'),k=u.searchParams.get('k');
+ if(u.origin+u.pathname!==APP||u.username||u.password||!/^\d{1,3}$/.test(n)||+n<1||+n>200||!k||!/^[\w-]{22}$/.test(k))return;
+ return {n,url:APP+'?p='+Number(n)+'&k='+k};
+ }catch(e){}
+}
+async function scan(id){
+ if(id!==run)return;
+ try{
+ const list=await detector.detect(video);
+ if(id!==run)return;
+ for(const code of list){
+ const hit=parseQR(code.rawValue);
+ if(hit){stop();button.hidden=true;msg.textContent='Cubo '+hit.n.padStart(3,'0')+' · Abriendo…';location.assign(hit.url);return}
+ msg.textContent='Ese QR no corresponde a esta paquetería.';
+ }
+ setTimeout(()=>scan(id),160)
+ }catch(e){if(id===run)fallback()}
+}
+async function start(){
+ stop();const id=run;button.hidden=true;
+ try{
+ detector=new BarcodeDetector({formats:['qr_code']});
+ const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+ if(id!==run){media.getTracks().forEach(t=>t.stop());return}
+ stream=media;video.srcObject=stream;await video.play();msg.textContent='Centra el QR del cubo.';scan(id)
+ }catch(e){if(id===run)fallback()}
+}
+button.onclick=start;window.addEventListener('pagehide',stop);
+if(/^https:\/\/script\.google\.com\/(?:a\/[\w.-]+\/)?macros\/(?:a\/[\w.-]+\/)?s\/[\w-]+\/exec$/.test(APP)){
+ link.href=APP;link.hidden=false;start()
+}else{msg.textContent='Falta configurar la URL /exec en el archivo index.html.';button.hidden=true}
+</script></html>
