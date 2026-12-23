@@ -1,15 +1,27 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Escanear · Mi paquetería</title>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#091f35"><meta name="referrer" content="no-referrer"><link rel="icon" href="https://raw.githubusercontent.com/luisczanatta/atlas-assets/main/ARGOS.png"><link rel="apple-touch-icon" href="https://raw.githubusercontent.com/luisczanatta/atlas-assets/main/ARGOS.png"><title>ARGOS · Escáner de Paquetería</title>
 <style>
-*{box-sizing:border-box}body{background:#fcf6fa;color:#342330;font:16px Arial,sans-serif;text-align:center;border-top:5px solid #dc007b;margin:0}main{max-width:440px;padding:22px;margin:auto}b{font-size:12px;color:#bb006b;letter-spacing:2px}h1{letter-spacing:-1px;font-size:29px}section{position:relative;background:#331c2c;border-radius:26px;overflow:hidden;aspect-ratio:1}video{width:100%;height:100%;object-fit:cover}section:after{content:"";position:absolute;inset:14%;border:3px solid white;border-radius:20px;box-shadow:0 0 0 120px #28031755}section:before{content:"";position:absolute;top:50%;left:18%;right:18%;height:2px;background:#ff5bb1;box-shadow:0 0 12px #ff5bb1}p{line-height:1.5}button,a{background:#dc007b;border:none;color:white;border-radius:14px;font:bold 16px Arial;padding:16px;width:100%;display:block;text-decoration:none}a{background:white;color:#bd006a;margin-top:12px}[hidden]{display:none}
+*{box-sizing:border-box}body{background:#eef4f8;color:#122e46;font:16px Arial,sans-serif;text-align:center;border-top:5px solid #08716b;margin:0}main{max-width:440px;padding:22px;margin:auto}b{font-size:12px;color:#076660;letter-spacing:2px}h1{letter-spacing:-1px;font-size:29px}section{position:relative;background:#0a2139;border-radius:26px;overflow:hidden;aspect-ratio:1}video{width:100%;height:100%;object-fit:cover}section:after{content:"";position:absolute;inset:14%;border:3px solid white;border-radius:20px;box-shadow:0 0 0 120px #05172b88}section:before{content:"";position:absolute;top:50%;left:18%;right:18%;height:2px;background:#4df5d5;box-shadow:0 0 12px #4df5d5}p{line-height:1.5}button,a{background:#08716b;border:none;color:white;border-radius:14px;font:bold 16px Arial;padding:16px;width:100%;display:block;text-decoration:none}a{background:white;color:#075e65;margin-top:12px}[hidden]{display:none}
+
+.identity{display:flex;align-items:center;gap:11px;text-align:left;color:white}
+.identity strong{font-size:15px;letter-spacing:3px;display:block}
+.identity span{font-size:12px;color:#caf0f1;display:block;margin-top:3px}
+.seal{display:grid;place-items:center;width:46px;height:46px;background:#071c32;border:1px solid #49838e;border-radius:14px}
+.seal svg{width:34px;height:34px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #19b7a6;outline-offset:2px}
+
+main{padding:18px 20px}.identity{background:linear-gradient(110deg,#0b233f,#105465);margin:-18px -20px 22px;padding:16px 20px}
+footer{font-size:11px;line-height:1.5;margin-top:20px;color:#4d6377}
+section:before{z-index:2;pointer-events:none}section:after{pointer-events:none}
+h1{margin:6px 0 20px;font-size:26px}video{display:block}
 </style>
-<main><b>MI PAQUETERÍA</b><h1>Escanea el QR del cubo</h1><section><video muted autoplay playsinline></video></section><p role="status">Coloca el código dentro del recuadro.</p><button>Activar cámara</button><a hidden>Consultar mapa</a></main>
+<main><div class="identity"><div class="seal"><svg viewBox="0 0 48 48" fill="none" stroke="#66e5d3" stroke-width="2.5"><path d="M24 3 42 10V22Q42 36 24 45 6 36 6 22V10Z"/><path d="M10 22Q24 5 38 22 24 39 10 22Z"/><circle cx="24" cy="22" r="4" fill="white"/></svg></div><div><strong>ARGOS</strong><span>Seguridad Corporativa</span></div></div><b>PAQUETERÍA</b><h1>Escanea el QR del espacio</h1><section><video muted autoplay playsinline></video></section><p role="status">Coloca el código dentro del recuadro.</p><button>Activar cámara</button><a hidden>Consultar mapa</a><footer>Desarrollado por Luis Zanatta · Liverpool Galerías Guadalajara</footer></main>
 <script>
 // Único ajuste: sustituye el texto entre comillas por la URL de tu implementación.
-const APP='https://script.google.com/macros/s/AKfycbyy16oJOz5wRu6n8li8F3PDKiztjxTTdfZcq6LbnyP68vLeWd4KMQ3heUr2sqG1mq24/exec';
+const APP='PEGA_AQUI_TU_URL_EXEC';
 const video=document.querySelector('video'),msg=document.querySelector('p'),button=document.querySelector('button'),link=document.querySelector('a');
 let stream,detector,run=0;
 function stop(){run++;if(stream)stream.getTracks().forEach(t=>t.stop());video.srcObject=null;button.hidden=false}
-function fallback(){stop();msg.textContent='Abre la cámara normal del celular y apunta al QR del cubo. También puedes revisar el permiso de cámara y volver a intentar.'}
+function fallback(){stop();msg.textContent='Abre la cámara normal del celular y apunta al QR del espacio. También puedes revisar el permiso de cámara y volver a intentar.'}
 function parseQR(raw){
  try{
  const u=new URL(raw),n=u.searchParams.get('p'),k=u.searchParams.get('k');
@@ -24,7 +36,7 @@ async function scan(id){
  if(id!==run)return;
  for(const code of list){
  const hit=parseQR(code.rawValue);
- if(hit){stop();button.hidden=true;msg.textContent='Cubo '+hit.n.padStart(3,'0')+' · Abriendo…';location.assign(hit.url);return}
+ if(hit){stop();button.hidden=true;msg.textContent='Espacio '+hit.n.padStart(3,'0')+' · Abriendo…';location.assign(hit.url);return}
  msg.textContent='Ese QR no corresponde a esta paquetería.';
  }
  setTimeout(()=>scan(id),160)
@@ -36,7 +48,7 @@ async function start(){
  detector=new BarcodeDetector({formats:['qr_code']});
  const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
  if(id!==run){media.getTracks().forEach(t=>t.stop());return}
- stream=media;video.srcObject=stream;await video.play();msg.textContent='Centra el QR del cubo.';scan(id)
+ stream=media;video.srcObject=stream;await video.play();msg.textContent='Centra el QR del espacio.';scan(id)
  }catch(e){if(id===run)fallback()}
 }
 button.onclick=start;window.addEventListener('pagehide',stop);
