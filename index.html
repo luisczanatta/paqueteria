@@ -16,7 +16,7 @@ h1{margin:6px 0 20px;font-size:26px}video{display:block}
 <main><div class="identity"><img class="seal" src="https://raw.githubusercontent.com/luisczanatta/atlas-assets/main/ARGOS.png" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><div><strong>ARGOS</strong><span>Seguridad Corporativa</span></div></div><b>PAQUETERÍA</b><h1>Escanea el QR del espacio</h1><section><video muted autoplay playsinline></video></section><p role="status">Coloca el código dentro del recuadro.</p><button>Activar cámara</button><a hidden>Consultar mapa</a><footer>Desarrollado por Luis Zanatta · Liverpool Galerías Guadalajara</footer></main>
 <script>
 // Único ajuste: sustituye el texto entre comillas por la URL de tu implementación.
-const APP='PEGA_AQUI_TU_URL_EXEC';
+const APP='https://script.google.com/macros/s/AKfycbyy16oJOz5wRu6n8li8F3PDKiztjxTTdfZcq6LbnyP68vLeWd4KMQ3heUr2sqG1mq24/exec';
 const video=document.querySelector('video'),msg=document.querySelector('p'),button=document.querySelector('button'),link=document.querySelector('a');
 let stream,detector,run=0;
 function stop(){run++;if(stream)stream.getTracks().forEach(t=>t.stop());video.srcObject=null;button.hidden=false}
